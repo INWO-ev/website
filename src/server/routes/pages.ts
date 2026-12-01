@@ -1,5 +1,5 @@
 import { FastifyInstance } from 'fastify';
-import { getHomePage } from '../contentStore.js';
+import { getHomePage, getPage } from '../contentStore.js';
 import { getChatDisclaimer, getSuggestedQuestions } from '../chat.js';
 
 interface NavContent {
@@ -9,6 +9,13 @@ interface NavContent {
   ctaLabel: string;
   ctaHref: string;
   overlayLinks: { label: string; href: string }[];
+}
+
+function chatContext() {
+  return {
+    disclaimer: getChatDisclaimer(),
+    suggestedQuestions: getSuggestedQuestions(),
+  };
 }
 
 export function registerPageRoutes(app: FastifyInstance): void {
@@ -44,10 +51,22 @@ export function registerPageRoutes(app: FastifyInstance): void {
       facts: page.facts,
       sections,
       aktuellData,
-      chat: {
-        disclaimer: getChatDisclaimer(),
-        suggestedQuestions: getSuggestedQuestions(),
-      },
+      basePath: '',
+      chat: chatContext(),
+    });
+  });
+
+  app.get('/geld', async (_request, reply) => {
+    const [site, page] = await Promise.all([getHomePage(), getPage('geld')]);
+
+    return reply.view('geld.njk', {
+      title: page.title,
+      description: page.description,
+      nav: site.nav,
+      footer: site.footer,
+      page,
+      basePath: '/',
+      chat: chatContext(),
     });
   });
 
@@ -58,7 +77,12 @@ export function registerPageRoutes(app: FastifyInstance): void {
   ): void => {
     app.get(routePath, async (_request, reply) => {
       const page = await getHomePage();
-      return reply.view(templateName, { title, nav: page.nav, footer: page.footer });
+      return reply.view(templateName, {
+        title,
+        nav: page.nav,
+        footer: page.footer,
+        basePath: '/',
+      });
     });
   };
 

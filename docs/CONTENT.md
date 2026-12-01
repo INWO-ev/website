@@ -1,12 +1,15 @@
-# Inhalte der Landingpage bearbeiten
+# Inhalte der Seiten bearbeiten
 
-Alle Texte und Sektionen der Startseite liegen in **einem einzigen
-MongoDB-Dokument**:
+Jede Seite liegt in **einem eigenen MongoDB-Dokument**:
 
 - Datenbank: die Datenbank aus `MONGODB_URI` (aktuell `inwo`)
 - Collection: `pages`
-- Dokument: `_id: "home"`
+- Startseite: `_id: "home"` (Seed aus `src/content/*.json`)
+- Geld-Unterseite: `_id: "geld"` (Seed aus `src/content/geld.json`)
 - Redaktioneller Zeitstempel: `updatedAt`
+
+Navigation und Footer werden auf allen Seiten aus dem `home`-Dokument
+geladen.
 
 ## Ablauf
 
@@ -15,8 +18,10 @@ MongoDB-Dokument**:
 2. Jeder bearbeitbare Text trägt `data-edit-path="…"` und ein kleines
    Bleistift-Icon. Ein Klick öffnet einen Dialog mit Textfeld.
 3. Speichern ruft `PATCH /api/content` mit
-   `{ "path": "zins.intro", "value": "…" }` auf. Serverseitig wird per
-   `$set` genau dieses Textfeld im Dokument aktualisiert.
+   `{ "page": "geld", "path": "hero.title", "value": "…" }` auf
+   (`page` ist optional, Standard `home`). Serverseitig wird per `$set`
+   genau dieses Textfeld im passenden Dokument aktualisiert.
+   `GET /api/content?page=geld` liefert das Dokument zum Lesen.
 4. Die JSON-Dateien in `src/content/` sind nur der **Seed** für den ersten
    Start und der **Fallback**, falls MongoDB nicht erreichbar ist. Sie
    werden nie zurückschrieben.
@@ -52,6 +57,29 @@ Pfade für den Editor sind Dot-Pfade mit Array-Indizes, z. B.
 Beiträge liegen damit im selben Dokument; `/api/events`, `/api/posts`
 und `/api/videos` liefern dieselben Listen aus dem Dokument.
 
+### Dokument der Geld-Seite (`/geld`)
+
+```
+{
+  _id: "geld",
+  title, description,
+  updatedAt,
+  hero:      { eyebrow, title, subline, lead, text },
+  grundlagen:{ title, items[ { label, href } ] },
+  wissen:    { title, items[ { title, date, href, teaser } ], allLabel, allHref },
+  blog:      { title, items[ … ], allLabel, allHref },
+  artikel:   { title, items[ … ] },
+  sidebar:   { cta { eyebrow, title, text, label, href },
+               issues { title, items[ { title, date, href } ] } },
+  sourceNote
+}
+```
+
+Die Unterseite nutzt dieselben Bleistift-Icons; ihre Felder tragen
+zusätzlich `data-edit-page="geld"`, damit der Editor das richtige
+Dokument anspricht. Die Links selbst (`href`) bleiben wie überall unter
+Code-Kontrolle.
+
 ## Erlaubte Felder
 
 Nur Textfelder aus einer festen Whitelist (Überschriften, Fließtexte,
@@ -80,8 +108,9 @@ Dokument löschen und Seite neu aufrufen – der Seed aus
 ```bash
 docker exec mongodb mongosh -u inwo -p "$MONGO_PASSWORD" \
   --authenticationDatabase inwo --quiet \
-  --eval 'db.getSiblingDB("inwo").pages.deleteOne({_id:"home"})'
+  --eval 'db.getSiblingDB("inwo").pages.deleteOne({_id:"home"}); db.getSiblingDB("inwo").pages.deleteOne({_id:"geld"})'
 curl -s http://127.0.0.1:4100/ > /dev/null
+curl -s http://127.0.0.1:4100/geld > /dev/null
 ```
 
 (Passwort nicht im Klartext in Shell-History schreiben; `MONGODB_URI`

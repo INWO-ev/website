@@ -1,0 +1,113 @@
+{
+  "title": "Geld – Fairconomy",
+  "description": "Geld und Währung in der Fairconomy: Warum eine Gebühr auf Liquidität das Geldsystem stabilisiert – Grundlagentexte, Blogbeiträge und Artikel der INWO.",
+  "hero": {
+    "eyebrow": "Geld",
+    "title": "Geld",
+    "subline": "Eine stabile Währung als Fundament",
+    "lead": "In der FAIRCONOMY wird unser Geldsystem durch eine Gebühr auf Liquidität stabilisiert. Sie ist unsere Alternative zu den bislang üblichen Mechanismen steigender Zinssätze und steigender Inflationsraten.",
+    "text": "Ein Finanzsystem, das mehr und mehr der Bereicherung Einzelner dient, zerrüttet auf Dauer gesellschaftliche Strukturen. Eine stabile Währung ist das unerlässliche Fundament für zukunftsorientierte Entwicklungen."
+  },
+  "grundlagen": {
+    "title": "Grundlagentexte Geld",
+    "items": [
+      {
+        "label": "Birger P. Priddat: Banken, Finanzmärkte und Ordnungen",
+        "href": "https://inwo.de/geld/grundlagentext-geld.html"
+      },
+      {
+        "label": "Beate Bockting †: Negativzinsen sind nicht unser Problem",
+        "href": "https://www.fr.de/wirtschaft/besser-11096289.html"
+      },
+      {
+        "label": "Das Wunder von Wörgl / Geldexperimente",
+        "href": "https://inwo.de/einstieg/historisches/das-experiment-von-woergl.html"
+      }
+    ]
+  },
+  "wissen": {
+    "title": "Wissenswertes zum Thema Geld",
+    "items": [
+      {
+        "title": "Inflation ist ein Bombengeschäft",
+        "date": "08.05.2023",
+        "href": "https://inwo.de/geld-aktuell/inflation-ist-ein-bombengeschaeft.html",
+        "teaser": "Seit Anfang 2021 zieht die Inflation in Deutschland spürbar an."
+      },
+      {
+        "title": "UNCTAD kritisiert Zinserhöhungen",
+        "date": "10.10.2022",
+        "href": "https://inwo.de/geld-aktuell/un-konferenz-fuer-handel-und-entwicklung-unctad-kritisiert-zinserhoehungen.html",
+        "teaser": "Die geld- und fiskalpolitischen Maßnahmen in den fortgeschrittenen Volkswirtschaften bergen die Gefahr, dass die Welt in eine globale Rezession und…"
+      }
+    ],
+    "allLabel": "Alle Meldungen zum Thema Geld",
+    "allHref": "https://inwo.de/geld.html"
+  },
+  "blog": {
+    "title": "Blog zum Thema Geld",
+    "items": [
+      {
+        "title": "Steigende Zinskosten gegen steigende Preise – geht's noch?",
+        "date": "05.11.2026",
+        "href": "https://inwo.de/medienkommentare/steigende-zinskosten-gegen-steigende-preise-gehts-noch.html",
+        "teaser": "Stark steigende Energiepreise als Rechtfertigung, die Zinsen weiter zu erhöhen?"
+      },
+      {
+        "title": "Tankrabatt ist zynisch und opportunistisch",
+        "date": "23.09.2026",
+        "href": "https://inwo.de/medienkommentare/tankrabatt-ist-zynisch-und-opportunistisch.html",
+        "teaser": "Immer neue Steuersubventionen sollen Konsumenten und die Wirtschaft entlasten. Doch die grundlegende Frage, wie sich die Finanzierungskosten unserer…"
+      }
+    ],
+    "allLabel": "Zum INWO-Blog",
+    "allHref": "https://inwo.de/aktuelles/inwo-blog.html"
+  },
+  "artikel": {
+    "title": "FAIRCONOMY-Artikel zum Thema Geld",
+    "items": [
+      {
+        "title": "Platzt jetzt die Geldblase?",
+        "date": "01.03.2022",
+        "href": "https://inwo.de/fairconomy/platzt-jetzt-die-geldblase.html",
+        "teaser": "Am 11. März 2020 erklärte der Generaldirektor der Weltgesundheitsorganisation den Ausbruch der Corona-Pandemie. Anhand des Virus wurde uns erstmals…"
+      },
+      {
+        "title": "Bankzinserträge unter die Lupe genommen",
+        "date": "01.12.2020",
+        "href": "https://inwo.de/fairconomy/bankzinsertraege-unter-die-lupe-genommen.html",
+        "teaser": "Die Deutsche Bundesbank hat im September-Monatsbericht in ihrem jährlichen Überblicksartikel »Die Ertragslage der deutschen Kreditinstitute« Zahlen…"
+      }
+    ]
+  },
+  "sidebar": {
+    "cta": {
+      "eyebrow": "Jetzt unterstützen!",
+      "title": "Aufruf „Eine stabile Währung durch Haltegebühr auf Geld“",
+      "text": "Den Zentralbanken gelingt es immer noch nicht, den Geldwert wirklich stabil zu halten. Eine spürbare Belastung der liquiden Mittel, die den Geldstrom in Fluss hält, könnte die Probleme lösen und den Notenbanken negative Leitzinsen ermöglichen.",
+      "label": "Aufruf ansehen",
+      "href": "https://inwo.de/stabile-waehrung-durch-haltegebuehr-auf-geld"
+    },
+    "issues": {
+      "title": "FAIRCONOMYs zum Thema",
+      "items": [
+        {
+          "title": "FAIRCONOMY 1/2025",
+          "date": "24.10.2025",
+          "href": "https://inwo.de/fairconomy/fairconomy-1-2025-1.html"
+        },
+        {
+          "title": "FAIRCONOMY 1/2022",
+          "date": "07.03.2022",
+          "href": "https://inwo.de/fairconomy/fairconomy-1-2022.html"
+        },
+        {
+          "title": "FAIRCONOMY 1/2021",
+          "date": "20.07.2021",
+          "href": "https://inwo.de/fairconomy/fairconomy-1-2021.html"
+        }
+      ]
+    }
+  },
+  "sourceNote": "Inhalte übernommen von inwo.de/geld.html (Stand 1. Dezember 2026). Die Links führen zur bestehenden INWO-Website."
+}

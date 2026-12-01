@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import {
   buildSeedPage,
   getStringAtPath,
+  isPageId,
   parseContentPath,
   updateHomePageText,
+  updatePageText,
   MAX_TEXT_LENGTH,
 } from '../src/server/contentStore.js';
 
@@ -45,6 +47,30 @@ describe('content document', () => {
     expect(getStringAtPath(seed, ['hero', 'missing'])).toBeNull();
     expect(getStringAtPath(seed, ['zins', 'scenes', '99', 'title'])).toBeNull();
     expect(getStringAtPath(seed, ['hero', 'primaryCta'])).toBeNull();
+  });
+});
+
+describe('geld page document', () => {
+  it('builds a separate geld seed document', () => {
+    const seed = buildSeedPage('geld');
+    expect(seed._id).toBe('geld');
+    expect(getStringAtPath(seed, ['hero', 'title'])).toBe('Geld');
+    expect(getStringAtPath(seed, ['wissen', 'items', '0', 'title'])).toBe(
+      'Inflation ist ein Bombengeschäft',
+    );
+  });
+
+  it('only accepts known page ids', () => {
+    expect(isPageId('home')).toBe(true);
+    expect(isPageId('geld')).toBe(true);
+    expect(isPageId('evil')).toBe(false);
+    expect(isPageId(undefined)).toBe(false);
+  });
+
+  it('rejects unknown pages when saving', async () => {
+    const result = await updatePageText('evil', 'hero.title', 'x');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.status).toBe(400);
   });
 });
 

@@ -22,6 +22,14 @@ describe('page routes', () => {
     expect(response.body).toContain('https://inwo.de/aktuelles/inwo-blog.html');
   });
 
+  it('GET /geld renders the money subpage', async () => {
+    const response = await app.inject({ method: 'GET', url: '/geld' });
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain('data-edit-page="geld"');
+    expect(response.body).toContain('Grundlagentexte Geld');
+    expect(response.body).toContain('https://inwo.de/geld.html');
+  });
+
   it('GET / hides the testimonials section when disabled', async () => {
     const response = await app.inject({ method: 'GET', url: '/' });
     expect(response.body).not.toContain('id="stimmen"');

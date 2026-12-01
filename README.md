@@ -16,7 +16,9 @@ Entscheidungen und Annahmen der Umsetzung stehen in
 mit allen Abschnitten aus Spezifikation 5.1–5.9, fixiertem Menü,
 Scroll-Fortschrittsstreifen, Reveal-Animationen und dem Gesell-Bot-Mockup.
 Die Landingpage-Texte sind inzwischen ohne Login direkt auf der Seite
-bearbeitbar (Bleistift-Icon, ein MongoDB-Dokument als Quelle).
+bearbeitbar (Bleistift-Icon, ein MongoDB-Dokument als Quelle). Seit
+Dezember 2026 gibt es außerdem die Unterseite `/geld` mit den
+Geld-Inhalten der INWO (ebenfalls aus einem eigenen Dokument pflegbar).
 Admin-Oberfläche mit UserManagement, Mitgliederverwaltung und echtes RAG
 folgen in späteren Phasen (Spezifikation Abschnitt 12).
 

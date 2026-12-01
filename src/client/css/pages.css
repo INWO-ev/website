@@ -1,0 +1,109 @@
+/* Subpage layout, e.g. /geld. Uses the shared tokens and components. */
+.section--page-hero {
+  padding-top: calc(var(--nav-height) + 3.5rem);
+  padding-bottom: 3.5rem;
+  background: var(--inwo-gradient);
+  color: var(--text-on-dark);
+}
+
+.section--page-hero h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.page-hero__subline {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.page-hero__lead {
+  max-width: 70ch;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.page-hero__text {
+  max-width: 70ch;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.geld-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.geld-block + .geld-block {
+  margin-top: 3rem;
+}
+
+.geld-block h2 {
+  margin: 0 0 1rem;
+}
+
+.link-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  font-weight: 600;
+}
+
+.geld-list h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.geld-list li + li {
+  margin-top: 1.5rem;
+}
+
+.geld-list p {
+  margin: 0.35rem 0 0;
+}
+
+.geld-aside {
+  display: grid;
+  gap: 2rem;
+}
+
+.geld-cta h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.geld-cta p {
+  margin: 0 0 1rem;
+}
+
+.geld-cta__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.geld-issues h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .geld-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

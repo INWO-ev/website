@@ -1,0 +1,97 @@
+{% extends "layout.njk" %}
+{% block content %}
+<div data-edit-page="geld">
+  <section id="geld" class="section section--page-hero" data-theme="dark">
+    <div class="section__inner">
+      <p class="eyebrow" data-edit-path="hero.eyebrow" data-edit-label="Geld · Kicker">{{ page.hero.eyebrow }}</p>
+      <h1 data-edit-path="hero.title" data-edit-label="Geld · Überschrift">{{ page.hero.title }}</h1>
+      <p class="page-hero__subline" data-edit-path="hero.subline" data-edit-label="Geld · Unterzeile">{{ page.hero.subline }}</p>
+      <p class="page-hero__lead" data-edit-path="hero.lead" data-edit-label="Geld · Einleitung fett">{{ page.hero.lead }}</p>
+      <p class="page-hero__text" data-edit-path="hero.text" data-edit-label="Geld · Einleitung">{{ page.hero.text }}</p>
+    </div>
+  </section>
+
+  <section class="section" data-theme="light">
+    <div class="section__inner">
+      <div class="geld-layout">
+        <div class="geld-main">
+          <div class="geld-block">
+            <h2 data-edit-path="grundlagen.title" data-edit-label="Geld · Grundlagen-Überschrift">{{ page.grundlagen.title }}</h2>
+            <ul class="link-list">
+              {% for item in page.grundlagen.items %}
+              <li>
+                <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="grundlagen.items.{{ loop.index0 }}.label" data-edit-label="Geld · Grundlagentext {{ loop.index }}">{{ item.label }}</span></a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="geld-block">
+            <h2 data-edit-path="wissen.title" data-edit-label="Geld · Wissenswertes-Überschrift">{{ page.wissen.title }}</h2>
+            <ul class="aktuell-list geld-list">
+              {% for item in page.wissen.items %}
+              <li>
+                <h3><a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="wissen.items.{{ loop.index0 }}.title" data-edit-label="Geld · Meldung {{ loop.index }}">{{ item.title }}</span></a></h3>
+                <span class="aktuell-list__meta" data-edit-path="wissen.items.{{ loop.index0 }}.date" data-edit-label="Geld · Datum Meldung {{ loop.index }}">{{ item.date }}</span>
+                <p data-edit-path="wissen.items.{{ loop.index0 }}.teaser" data-edit-label="Geld · Teaser Meldung {{ loop.index }}">{{ item.teaser }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+            <a class="link-more" href="{{ page.wissen.allHref }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="wissen.allLabel" data-edit-label="Geld · Link alle Meldungen">{{ page.wissen.allLabel }}</span></a>
+          </div>
+
+          <div class="geld-block">
+            <h2 data-edit-path="blog.title" data-edit-label="Geld · Blog-Überschrift">{{ page.blog.title }}</h2>
+            <ul class="aktuell-list geld-list">
+              {% for item in page.blog.items %}
+              <li>
+                <h3><a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="blog.items.{{ loop.index0 }}.title" data-edit-label="Geld · Blogbeitrag {{ loop.index }}">{{ item.title }}</span></a></h3>
+                <span class="aktuell-list__meta" data-edit-path="blog.items.{{ loop.index0 }}.date" data-edit-label="Geld · Datum Blogbeitrag {{ loop.index }}">{{ item.date }}</span>
+                <p data-edit-path="blog.items.{{ loop.index0 }}.teaser" data-edit-label="Geld · Teaser Blogbeitrag {{ loop.index }}">{{ item.teaser }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+            <a class="link-more" href="{{ page.blog.allHref }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="blog.allLabel" data-edit-label="Geld · Link zum Blog">{{ page.blog.allLabel }}</span></a>
+          </div>
+
+          <div class="geld-block">
+            <h2 data-edit-path="artikel.title" data-edit-label="Geld · Artikel-Überschrift">{{ page.artikel.title }}</h2>
+            <ul class="aktuell-list geld-list">
+              {% for item in page.artikel.items %}
+              <li>
+                <h3><a href="{{ item.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="artikel.items.{{ loop.index0 }}.title" data-edit-label="Geld · Artikel {{ loop.index }}">{{ item.title }}</span></a></h3>
+                <span class="aktuell-list__meta" data-edit-path="artikel.items.{{ loop.index0 }}.date" data-edit-label="Geld · Datum Artikel {{ loop.index }}">{{ item.date }}</span>
+                <p data-edit-path="artikel.items.{{ loop.index0 }}.teaser" data-edit-label="Geld · Teaser Artikel {{ loop.index }}">{{ item.teaser }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <aside class="geld-aside">
+          <div class="call-card geld-cta">
+            <p class="geld-cta__eyebrow" data-edit-path="sidebar.cta.eyebrow" data-edit-label="Geld · CTA Kicker">{{ page.sidebar.cta.eyebrow }}</p>
+            <h2 data-edit-path="sidebar.cta.title" data-edit-label="Geld · CTA Überschrift">{{ page.sidebar.cta.title }}</h2>
+            <p data-edit-path="sidebar.cta.text" data-edit-label="Geld · CTA Text">{{ page.sidebar.cta.text }}</p>
+            <a class="btn btn--accent" href="{{ page.sidebar.cta.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="sidebar.cta.label" data-edit-label="Geld · CTA Button">{{ page.sidebar.cta.label }}</span></a>
+          </div>
+
+          <div class="geld-issues">
+            <h2 data-edit-path="sidebar.issues.title" data-edit-label="Geld · Hefte-Überschrift">{{ page.sidebar.issues.title }}</h2>
+            <ul class="aktuell-list">
+              {% for issue in page.sidebar.issues.items %}
+              <li>
+                <a href="{{ issue.href }}" target="_blank" rel="noopener noreferrer"><span data-edit-path="sidebar.issues.items.{{ loop.index0 }}.title" data-edit-label="Geld · Heft {{ loop.index }}">{{ issue.title }}</span></a>
+                <span class="aktuell-list__meta" data-edit-path="sidebar.issues.items.{{ loop.index0 }}.date" data-edit-label="Geld · Datum Heft {{ loop.index }}">{{ issue.date }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <p class="note" data-edit-path="sourceNote" data-edit-label="Geld · Quellenhinweis">{{ page.sourceNote }}</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

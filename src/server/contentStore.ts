@@ -4,12 +4,11 @@ import { loadContent } from './content.js';
 import { readJsonFile } from './jsonFile.js';
 import { DATA_DIR } from './paths.js';
 
-function loadSeedData<T>(fileName: string): T {
-  return readJsonFile<T>(path.join(DATA_DIR, fileName));
-}
-
 export const PAGE_COLLECTION = 'pages';
 export const HOME_PAGE_ID = 'home';
+export const GELD_PAGE_ID = 'geld';
+export const PAGE_IDS = [HOME_PAGE_ID, GELD_PAGE_ID] as const;
+export type PageId = (typeof PAGE_IDS)[number];
 export const MAX_TEXT_LENGTH = 5000;
 
 type PageDocument = Record<string, unknown> & {
@@ -22,13 +21,30 @@ export type ContentUpdate =
   | { ok: true; path: string; value: string; updatedAt: string }
   | { ok: false; status: number; error: string };
 
+function loadSeedData<T>(fileName: string): T {
+  return readJsonFile<T>(path.join(DATA_DIR, fileName));
+}
+
+export function isPageId(value: unknown): value is PageId {
+  return typeof value === 'string' && (PAGE_IDS as readonly string[]).includes(value);
+}
+
 /**
- * Every visible text of the landing page lives in one MongoDB document
- * (_id: "home" in the "pages" collection). The JSON files in src/content
- * are only the seed for the first start and the fallback when MongoDB is
- * unreachable - they are never written back.
+ * Every page lives in its own MongoDB document in the "pages" collection
+ * (home, geld, ...). The JSON files in src/content are only the seed for the
+ * first start and the fallback when MongoDB is unreachable - they are never
+ * written back.
  */
-export function buildSeedPage(): PageDocument {
+export function buildSeedPage(pageId: PageId = HOME_PAGE_ID): PageDocument {
+  if (pageId === GELD_PAGE_ID) {
+    const seed = loadContent<Record<string, unknown>>('geld');
+    return {
+      ...seed,
+      _id: GELD_PAGE_ID,
+      updatedAt: new Date(),
+    } as unknown as PageDocument;
+  }
+
   return {
     _id: HOME_PAGE_ID,
     title: 'Fairconomy – INWO',
@@ -58,37 +74,40 @@ export function buildSeedPage(): PageDocument {
 
 let dbUnavailableUntil = 0;
 
-/** Reads the landing page document. Seeds it once, falls back to files if Mongo is down. */
-export async function getHomePage(): Promise<PageDocument> {
+/** Reads a page document. Seeds it once, falls back to files if Mongo is down. */
+export async function getPage(pageId: PageId = HOME_PAGE_ID): Promise<PageDocument> {
   if (Date.now() < dbUnavailableUntil) {
-    return buildSeedPage();
+    return buildSeedPage(pageId);
   }
 
   try {
     const db = await getDb();
     const collection = db.collection<PageDocument>(PAGE_COLLECTION);
-    const existing = (await collection.findOne({ _id: HOME_PAGE_ID })) as PageDocument | null;
+    const existing = (await collection.findOne({ _id: pageId })) as PageDocument | null;
+
     if (existing) {
-      // Documents seeded before the Aktuell lists moved into the page
-      // document get them added once, without touching edited texts.
-      const missing: Record<string, unknown> = {};
-      for (const [key, fileName] of Object.entries({
-        events: 'events.json',
-        posts: 'posts.json',
-        videos: 'videos.json',
-      })) {
-        if (!Array.isArray(existing[key])) {
-          missing[key] = loadSeedData(fileName);
+      if (pageId === HOME_PAGE_ID) {
+        // Documents seeded before the Aktuell lists moved into the page
+        // document get them added once, without touching edited texts.
+        const missing: Record<string, unknown> = {};
+        for (const [key, fileName] of Object.entries({
+          events: 'events.json',
+          posts: 'posts.json',
+          videos: 'videos.json',
+        })) {
+          if (!Array.isArray(existing[key])) {
+            missing[key] = loadSeedData(fileName);
+          }
         }
-      }
-      if (Object.keys(missing).length > 0) {
-        await collection.updateOne({ _id: HOME_PAGE_ID }, { $set: missing });
-        return { ...existing, ...missing };
+        if (Object.keys(missing).length > 0) {
+          await collection.updateOne({ _id: HOME_PAGE_ID }, { $set: missing });
+          return { ...existing, ...missing };
+        }
       }
       return existing;
     }
 
-    const seed = buildSeedPage();
+    const seed = buildSeedPage(pageId);
     await collection.insertOne(seed);
     return seed;
   } catch (error) {
@@ -98,8 +117,12 @@ export async function getHomePage(): Promise<PageDocument> {
       '[content] MongoDB nicht erreichbar, nutze JSON-Fallback:',
       (error as Error).message,
     );
-    return buildSeedPage();
+    return buildSeedPage(pageId);
   }
+}
+
+export function getHomePage(): Promise<PageDocument> {
+  return getPage(HOME_PAGE_ID);
 }
 
 /** Only these leaf keys may be overwritten through the editing endpoint. */
@@ -107,6 +130,7 @@ const EDITABLE_KEYS = new Set([
   'headline',
   'subline',
   'eyebrow',
+  'lead',
   'intro',
   'title',
   'text',
@@ -143,6 +167,7 @@ const EDITABLE_KEYS = new Set([
   'teaser',
   'ort',
   'blogLabel',
+  'date',
   'veroeffentlicht_am',
 ]);
 
@@ -187,11 +212,15 @@ export function getStringAtPath(doc: unknown, segments: string[]): string | null
   return typeof node === 'string' ? node : null;
 }
 
-/** Stores one edited text in the landing page document. */
-export async function updateHomePageText(
+/** Stores one edited text in the given page document. */
+export async function updatePageText(
+  rawPageId: unknown,
   rawPath: unknown,
   rawValue: unknown,
 ): Promise<ContentUpdate> {
+  if (!isPageId(rawPageId)) {
+    return { ok: false, status: 400, error: 'Unbekannte Seite.' };
+  }
   if (typeof rawPath !== 'string') {
     return { ok: false, status: 400, error: 'Pfad fehlt.' };
   }
@@ -221,10 +250,10 @@ export async function updateHomePageText(
   try {
     const db = await getDb();
     const collection = db.collection<PageDocument>(PAGE_COLLECTION);
-    let doc = (await collection.findOne({ _id: HOME_PAGE_ID })) as PageDocument | null;
+    let doc = (await collection.findOne({ _id: rawPageId })) as PageDocument | null;
 
     if (!doc) {
-      const seed = buildSeedPage();
+      const seed = buildSeedPage(rawPageId);
       await collection.insertOne(seed);
       doc = seed;
     }
@@ -235,7 +264,7 @@ export async function updateHomePageText(
 
     const updatedAt = new Date();
     await collection.updateOne(
-      { _id: HOME_PAGE_ID },
+      { _id: rawPageId },
       { $set: { [segments.join('.')]: value, updatedAt } },
     );
 
@@ -250,4 +279,11 @@ export async function updateHomePageText(
       error: 'Inhalte können gerade nicht gespeichert werden. Bitte später erneut versuchen.',
     };
   }
+}
+
+export function updateHomePageText(
+  rawPath: unknown,
+  rawValue: unknown,
+): Promise<ContentUpdate> {
+  return updatePageText(HOME_PAGE_ID, rawPath, rawValue);
 }

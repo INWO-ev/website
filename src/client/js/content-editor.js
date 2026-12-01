@@ -31,6 +31,8 @@ function prepareField(element) {
   if (!path) return;
 
   const label = element.dataset.editLabel || 'Text';
+  const pageScope = element.closest('[data-edit-page]');
+  const pageId = pageScope ? pageScope.dataset.editPage : 'home';
   const anchor = element.closest('a');
   const button = element.closest('button');
   const placeAfter = element.dataset.editChip !== 'inside' && Boolean(anchor || button);
@@ -52,7 +54,7 @@ function prepareField(element) {
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
-    openEditor(path, textSpan, label);
+    openEditor(pageId, path, textSpan, label);
   });
 
   if (placeAfter) {
@@ -98,9 +100,9 @@ function buildDialog() {
   });
 }
 
-function openEditor(path, textSpan, label) {
+function openEditor(pageId, path, textSpan, label) {
   buildDialog();
-  state.current = { path, textSpan, label };
+  state.current = { pageId, path, textSpan, label };
   state.hint.textContent = label + ' – Änderungen sind sofort für alle sichtbar.';
   state.textarea.value = textSpan.textContent;
   state.status.textContent = '';
@@ -120,7 +122,11 @@ async function save() {
     const response = await fetch('/api/content', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path: state.current.path, value }),
+      body: JSON.stringify({
+        page: state.current.pageId,
+        path: state.current.path,
+        value,
+      }),
     });
 
     let data = {};
